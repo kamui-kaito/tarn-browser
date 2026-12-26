@@ -91,4 +91,49 @@
       return value;
     },
   });
+
+  const dismissEnforcement = () => {
+    try {
+      const messages = document.querySelectorAll('ytd-enforcement-message-view-model');
+      let dismissed = false;
+      for (let i = 0; i < messages.length; i++) {
+        const dialog = messages[i].closest('tp-yt-paper-dialog');
+        if (!dialog) continue;
+        if (typeof dialog.close === 'function') {
+          dialog.close();
+        }
+        if (dialog.hasAttribute('opened')) {
+          dialog.removeAttribute('opened');
+        }
+        dialog.style.display = 'none';
+        dismissed = true;
+      }
+      if (dismissed) {
+        const backdrops = document.querySelectorAll('tp-yt-iron-overlay-backdrop[opened]');
+        for (let i = 0; i < backdrops.length; i++) {
+          backdrops[i].removeAttribute('opened');
+          backdrops[i].style.display = 'none';
+        }
+      }
+    } catch (e) {}
+  };
+
+  const watchEnforcement = () => {
+    try {
+      if (!document.documentElement) return;
+      dismissEnforcement();
+      new MutationObserver(dismissEnforcement).observe(document.documentElement, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['opened'],
+      });
+    } catch (e) {}
+  };
+
+  if (document.documentElement) {
+    watchEnforcement();
+  } else {
+    document.addEventListener('DOMContentLoaded', watchEnforcement, { once: true });
+  }
 })();

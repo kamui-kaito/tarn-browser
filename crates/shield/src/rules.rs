@@ -230,7 +230,6 @@ const YOUTUBE_SELECTORS: &[&str] = &[
     "ytd-promoted-video-renderer",
     "ytd-player-legacy-desktop-watch-ads-renderer",
     "ytd-engagement-panel-section-list-renderer[target-id=\"engagement-panel-ads\"]",
-    "ytd-enforcement-message-view-model",
     ".ytp-ad-overlay-container",
     ".ytp-ad-image-overlay",
     "ad-slot-renderer",
